@@ -1,8 +1,8 @@
 Package: NeStage
 Type: Package
 Title: Effective Population Size from Stage-Structured Populations
-Version: 0.8.0
-Date: 2026-03-07
+Version: 0.8.1
+Date: 2026-10-07
 Authors@R: person("Raymond L.", "Tremblay",
            email = "raymond.tremblay@gmail.com",
            role  = c("aut", "cre"),
@@ -19,7 +19,6 @@ Description: Computes effective population size (Ne) and the Ne/N ratio for
 License: GPL-3
 Encoding: UTF-8
 Language: en-US
-RoxygenNote: 7.3.3
 Depends: R (>= 4.1.0)
 Imports: ggplot2
 Suggests: dplyr, tidyr, purrr, expm, gt (>= 0.9.0), knitr, popbio,
@@ -27,7 +26,8 @@ Suggests: dplyr, tidyr, purrr, expm, gt (>= 0.9.0), knitr, popbio,
 VignetteBuilder: knitr
 URL: https://github.com/RaymondLTremblay/NeStage
 BugReports: https://github.com/RaymondLTremblay/NeStage/issues
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-03-12 14:34:38 UTC; raymondtremblay
+Packaged: 2026-10-07 18:57:49 UTC; rlt
 Repository: CRAN
-Date/Publication: 2026-03-17 18:20:15 UTC
+Date/Publication: 2026-10-07 20:20:02 UTC

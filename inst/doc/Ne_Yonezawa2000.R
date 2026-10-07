@@ -15,22 +15,17 @@ library(gt)
 library(popbio)
 
 # Helper: generation time — Yonezawa (2000) T^x iteration method
-gen_time_yonezawa <- function(T_mat, F_mat, xmax = 500) {
+gen_time_yonezawa <- function(T_mat, F_mat, xmax = 500, recruit_row = 1) {
+  # Mean age of reproduction of a cohort of newborns entering recruit_row.
+  # sum(Fvec * T^x[, recruit_row]) is l_x * m_x (survival already included).
   s    <- nrow(T_mat)
-  Fvec <- as.numeric(F_mat[1, ])
-  A    <- T_mat + F_mat
-  ev   <- eigen(A)
-  w    <- abs(Re(ev$vectors[, 1])); w <- w / sum(w)
+  Fvec <- as.numeric(F_mat[recruit_row, ])
   Tx   <- diag(s); num <- 0; den <- 0
   for (x in seq_len(xmax)) {
-    Tx  <- T_mat %*% Tx
-    l_x <- 0; m_x <- 0
-    for (i in seq_len(s)) {
-      l_x <- l_x + w[i] * sum(Tx[, i])
-      m_x <- m_x + w[i] * sum(Fvec * Tx[, i])
-    }
-    num <- num + x * m_x * l_x
-    den <- den + m_x * l_x
+    Tx   <- T_mat %*% Tx
+    lm_x <- sum(Fvec * Tx[, recruit_row])
+    num  <- num + x * lm_x
+    den  <- den + lm_x
   }
   if (den == 0) stop("Generation time undefined: no reproductive output over xmax years.")
   num / den
@@ -204,7 +199,7 @@ pNyO <- c( 2.932,  2.428);  pNyE <- c(2.977, 2.444)
 pNeO <- c( 0.219,  0.291);  pNeE <- c(0.222, 0.293)
 pMnO <- c(22832,  17183);   pMnE <- c(22523, 17065)
 
-cL   <- round(c(L_Miz, L_Nan), 3)
+cL   <- round(c(L_Miz_Y, L_Nan_Y), 3)   # computed by T^x iteration
 cNyO <- round(c(NyN_Miz_obs, NyN_Nan_obs), 3)
 cNyE <- round(c(NyN_Miz_exp, NyN_Nan_exp), 3)
 cNeO <- round(c(NeN_Miz_obs, NeN_Nan_obs), 3)

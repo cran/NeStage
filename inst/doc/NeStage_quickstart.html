@@ -49,8 +49,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -61,7 +62,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -654,16 +655,16 @@ model.</p>
 ##     V total                                           = 0.459200
 ## 
 ##   --- Generation time ---
-##     L = 5.802 yr  [source: computed]
+##     L = 11.673 yr  [source: computed]
 ## 
 ##   --- Effective size ratio ---
-##     Ne/N (generation-time, Eq. 6) = 0.751
+##     Ne/N (generation-time, Eq. 6) = 0.373
 ##     Note: Ny/N is not defined for purely sexual populations.
 ## 
 ##   --- Conservation threshold ---
 ##     Ne target              = 5000 (minimum Ne for viability)
-##     Minimum census size N  = 6661
-##     (Ne/N = 0.751 =&gt; need N &gt;= 6661 for Ne &gt;= 5000)</code></pre>
+##     Minimum census size N  = 13401
+##     (Ne/N = 0.373 =&gt; need N &gt;= 13401 for Ne &gt;= 5000)</code></pre>
 <div id="optional-adjust-reproductive-variance-vk_over_k" class="section level3" number="4.0.1">
 <h3><span class="header-section-number">4.0.1</span> Optional: adjust
 reproductive variance <code>Vk_over_k</code></h3>
@@ -817,16 +818,16 @@ additional required input compared to the other two functions is
 ##     V total                                           = 0.459200
 ## 
 ##   --- Generation time ---
-##     L = 5.802 yr  [source: computed]
+##     L = 11.673 yr  [source: computed]
 ## 
 ##   --- Effective size ratios ---
-##     Ne/N (generation-time, Eq. 6)  = 0.751
+##     Ne/N (generation-time, Eq. 6)  = 0.373
 ##     Ny/N                           = not requested (set show_Ny = TRUE)
 ## 
 ##   --- Conservation threshold ---
 ##     Ne target              = 5000
-##     Minimum census size N  = 6661
-##     (Ne/N = 0.751 =&gt; need N &gt;= 6661 for Ne &gt;= 5000)</code></pre>
+##     Minimum census size N  = 13401
+##     (Ne/N = 0.373 =&gt; need N &gt;= 13401 for Ne &gt;= 5000)</code></pre>
 <div id="the-d-vector-most-common-source-of-confusion" class="section level3" number="5.0.1">
 <h3><span class="header-section-number">5.0.1</span> The <code>d</code>
 vector — most common source of confusion</h3>
@@ -967,13 +968,13 @@ with a complex life history. <em>Evolution</em> <strong>54</strong>(6):
 2007–2013. <a href="https://doi.org/10.1111/j.0014-3820.2000.tb01244.x" class="uri">https://doi.org/10.1111/j.0014-3820.2000.tb01244.x</a></p>
 <hr />
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
-<pre><code>## R version 4.5.2 (2025-10-31)
-## Platform: x86_64-apple-darwin20
-## Running under: macOS Monterey 12.7.6
+<pre><code>## R version 4.6.1 (2026-06-24)
+## Platform: aarch64-apple-darwin23
+## Running under: macOS Tahoe 26.6.2
 ## 
 ## Matrix products: default
-## BLAS:   /Library/Frameworks/R.framework/Versions/4.5-x86_64/Resources/lib/libRblas.0.dylib 
-## LAPACK: /Library/Frameworks/R.framework/Versions/4.5-x86_64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+## LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 ## 
 ## locale:
 ## [1] C/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
@@ -985,19 +986,19 @@ with a complex life history. <em>Evolution</em> <strong>54</strong>(6):
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] knitr_1.51    purrr_1.2.1   tidyr_1.3.2   dplyr_1.2.0   ggplot2_4.0.2
-## [6] expm_1.0-0    Matrix_1.7-4  NeStage_0.8.0
+## [1] knitr_1.52    purrr_1.2.2   tidyr_1.3.2   dplyr_1.2.1   ggplot2_4.0.3
+## [6] expm_1.0-1    Matrix_1.7-6  NeStage_0.8.1
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] vctrs_0.7.1        cli_3.6.5          rlang_1.1.7        xfun_0.56         
-##  [5] otel_0.2.0         generics_0.1.4     S7_0.2.1           jsonlite_2.0.0    
-##  [9] labeling_0.4.3     glue_1.8.0         htmltools_0.5.9    sass_0.4.10       
-## [13] scales_1.4.0       rmarkdown_2.30     grid_4.5.2         tibble_3.3.1      
+##  [1] vctrs_0.7.3        cli_3.6.6          rlang_1.3.0        xfun_0.61         
+##  [5] otel_0.2.0         generics_0.1.4     S7_0.2.2           jsonlite_2.0.0    
+##  [9] labeling_0.4.3     glue_1.8.1         htmltools_0.5.9    sass_0.4.10       
+## [13] scales_1.4.0       rmarkdown_2.32     grid_4.6.1         tibble_3.3.1      
 ## [17] evaluate_1.0.5     jquerylib_0.1.4    fastmap_1.2.0      yaml_2.3.12       
-## [21] lifecycle_1.0.5    compiler_4.5.2     RColorBrewer_1.1-3 pkgconfig_2.0.3   
-## [25] rstudioapi_0.18.0  farver_2.1.2       lattice_0.22-9     digest_0.6.39     
-## [29] R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1      magrittr_2.0.4    
-## [33] bslib_0.10.0       withr_3.0.2        tools_4.5.2        gtable_0.3.6      
+## [21] lifecycle_1.0.5    compiler_4.6.1     RColorBrewer_1.1-3 pkgconfig_2.0.3   
+## [25] rstudioapi_0.19.0  farver_2.1.2       lattice_0.23-1     digest_0.6.39     
+## [29] R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1      magrittr_2.0.5    
+## [33] bslib_0.12.0       withr_3.0.3        tools_4.6.1        gtable_0.3.6      
 ## [37] cachem_1.1.0</code></pre>
 </div>
 
